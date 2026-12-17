@@ -29,4 +29,11 @@ internal sealed class VaultTools(VaultIndex vaultIndex)
                ?? notes.FirstOrDefault(n => n.Path.Contains(key, ci))
                ?? notes.FirstOrDefault(n => n.Content.Contains(key, ci));
     }
+
+    [McpServerTool]
+    [Description("List all links pointing to notes that don't exist")]
+    public object FindBrokenLinks()
+    {
+        return vaultIndex.BrokenLinks.Select(b => new { b.From, b.Target });
+    }
 }

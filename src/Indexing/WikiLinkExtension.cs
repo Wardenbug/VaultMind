@@ -6,17 +6,17 @@ namespace VaultMind.MCP.Indexing;
 
 internal sealed class WikiLinkExtension : IMarkdownExtension
 {
-  public void Setup(MarkdownPipelineBuilder pipeline)
-  {
-    if (!pipeline.InlineParsers.Contains<WikiLinkParser>())
+    public void Setup(MarkdownPipelineBuilder pipeline)
     {
-      pipeline.InlineParsers.InsertBefore<LinkInlineParser>(
-          new WikiLinkParser()
-          );
+        if (!pipeline.InlineParsers.Contains<WikiLinkParser>())
+        {
+            pipeline.InlineParsers.InsertBefore<LinkInlineParser>(
+                new WikiLinkParser()
+                );
+        }
     }
-  }
 
-  public void Setup(MarkdownPipeline pipeline, IMarkdownRenderer renderer)
-  {
-  }
+    public void Setup(MarkdownPipeline pipeline, IMarkdownRenderer renderer)
+    {
+    }
 }

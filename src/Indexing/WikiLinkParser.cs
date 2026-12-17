@@ -26,44 +26,44 @@ internal sealed class WikiLinkParser : InlineParser
         var start = slice.Start;
         var contentStart = start + offset + 2;
         var text = slice.Text;
-        var linkAlias = "";
-        var linkHeading = "";
 
         for (int i = contentStart; i < slice.End; i++)
         {
-            if (text[i - 1] == '|')
+            if (text[i] != ']' || text[i + 1] != ']') continue;
+
+            var target = text[contentStart..i];
+            string? alias = null;
+            string? heading = null;
+
+            var pipe = target.IndexOf('|');
+            if (pipe >= 0)
             {
-                linkAlias += linkAlias;
+                alias = target[(pipe + 1)..].Trim();
+                target = target[..pipe].TrimEnd('\\');
             }
-            if (text[i - 1] == '#')
+
+            var hash = target.IndexOf('#');
+            if (hash >= 0)
             {
-                linkHeading += linkHeading;
+                heading = target[(hash + 1)..].Trim();
+                target = target[..hash];
             }
-            if (text[i] == ']' && i + 1 < slice.End && text[i + 1] == ']')
+
+            processor.Inline = new WikiLinkInline
             {
-                var content = text[contentStart..i];
+                Content = target.Trim(),
+                IsEmbed = isEmbed,
+                Alias = alias,
+                Heading = heading,
+                Span = new Markdig.Syntax.SourceSpan(
+                    processor.GetSourcePosition(start, out int line, out int column),
+                    processor.GetSourcePosition(i + 1, out _, out _)),
+                Line = line,
+                Column = column,
+            };
 
-                //        Console.Error.WriteLine($"content [[{content}]]");
-
-                var inline = new WikiLinkInline
-                {
-                    Content = content,
-                    IsEmbed = isEmbed,
-                    Alias = linkAlias,
-                    Heading = linkHeading,
-                    Span = new Markdig.Syntax.SourceSpan(
-            processor.GetSourcePosition(start, out int line, out int column),
-            processor.GetSourcePosition(i + 1, out _, out _)),
-                    Line = line,
-                    Column = column,
-                };
-
-                processor.Inline = inline;
-
-                slice.Start = i + 2;
-
-                return true;
-            }
+            slice.Start = i + 2;
+            return true;
         }
 
 
