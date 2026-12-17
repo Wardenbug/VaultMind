@@ -26,6 +26,7 @@ builder.Services
     .AddMcpServer()
     .WithStdioServerTransport()
     .WithTools<VaultTools>()
+    .WithTools<NoteTools>()
     .WithTools<GraphTools>();
 
 await builder.Build().RunAsync();

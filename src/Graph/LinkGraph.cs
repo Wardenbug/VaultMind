@@ -46,10 +46,12 @@ internal sealed class LinkGraph
     {
         if (target.Contains('/'))
         {
-            return _index.ByPath.GetValueOrDefault(target.TrimEnd('/'));
+            return _index.FindNoteByPath(target.TrimEnd('/'));
         }
 
-        if (!_index.ByName.TryGetValue(target, out var candidates)) return null;
+        var candidates = _index.FindNotesByName(target);
+
+        if (candidates is null) return null;
 
         if (candidates.Count == 1) return candidates[0];
 

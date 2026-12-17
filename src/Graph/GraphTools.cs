@@ -20,9 +20,7 @@ internal sealed class GraphTools(LinkGraph linkGraph,
     [Description("Get all outgoing links and backlinks by path of the note, e.g. \"DevOps/Docker.md\"")]
     public object GetLinks(string path)
     {
-        var key = path.EndsWith(".md", StringComparison.OrdinalIgnoreCase) ? path[..^3] : path;
-
-        if (!vaultIndex.ByPath.TryGetValue(key, out var note))
+        var note = vaultIndex.FindNoteByPath(path) ?? 
             throw new McpException($"Note {path} was not found. Try another path e.g. \"DevOps/Docker.md\"");
 
         return new
