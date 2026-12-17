@@ -31,24 +31,10 @@ internal sealed class VaultTools(VaultIndex vaultIndex)
     }
 
     [McpServerTool]
-    [Description("List all links pointing to notes that don't exist")]
-    public object FindBrokenLinks()
-    {
-        return vaultIndex.BrokenLinks.Select(b => new { b.From, b.Target });
-    }
-
-
-    [McpServerTool]
     [Description("Get full note")]
     public object GetNote(string term)
     {
         return new { };
     }
 
-    [McpServerTool]
-    [Description("Get all outgoing links and backlinks of a note")]
-    public object GetLinks(string name)
-    {
-        return new { };
-    }
 }

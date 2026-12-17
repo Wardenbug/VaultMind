@@ -1,0 +1,59 @@
+using VaultMind.MCP.Domain.Note;
+using VaultMind.MCP.Indexing;
+
+namespace VaultMind.MCP.Graph;
+
+internal sealed class LinkGraph
+{
+    private readonly VaultIndex _index;
+    public Dictionary<string, HashSet<string>> Outgoing { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, HashSet<string>> Backlinks { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public List<(string From, string Target)> BrokenLinks { get; } = [];
+
+    static readonly string[] NonNoteExt = [".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf", ".webp"];
+
+    public LinkGraph(IReadOnlyList<Note> notes, VaultIndex vaultIndex)
+    {
+        _index = vaultIndex;
+
+        foreach (var nt in notes)
+            foreach (var link in nt.Links)
+            {
+                if (string.IsNullOrEmpty(link.Target)) continue;
+
+                if (NonNoteExt.Any(e => link.Target.EndsWith(e, StringComparison.OrdinalIgnoreCase))) continue;
+
+                var target = Resolve(link.Target, nt);
+
+                if (target is null)
+                {
+                    BrokenLinks.Add((nt.Path, link.Target));
+                    continue;
+                }
+
+                Add(Outgoing, nt.Path, target.Path);
+                Add(Backlinks, target.Path, nt.Path);
+            }
+    }
+
+    static void Add(Dictionary<string, HashSet<string>> d, string k, string v)
+    {
+        if (!d.TryGetValue(k, out var s)) d[k] = s = new(StringComparer.OrdinalIgnoreCase);
+        s.Add(v);
+    }
+
+    private Note? Resolve(string target, Note from)
+    {
+        if (target.Contains('/'))
+        {
+            return _index.ByPath.GetValueOrDefault(target.TrimEnd('/'));
+        }
+
+        if (!_index.ByName.TryGetValue(target, out var candidates)) return null;
+
+        if (candidates.Count == 1) return candidates[0];
+
+        return candidates.FirstOrDefault(c => c.Folder == from.Folder) ?? candidates.MinBy(c => c.Path.Length);
+    }
+
+}
