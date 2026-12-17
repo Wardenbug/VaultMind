@@ -20,7 +20,7 @@ internal sealed class VaultTools(VaultIndex vaultIndex)
 
     [McpServerTool]
     [Description("Search notes by name, tags and content. Returns short snippets; use GetNote to read a full note")]
-    public Note GetNote(string key)
+    public Note GetNotes(string key)
     {
         var notes = vaultIndex.GetNotes();
 
@@ -35,5 +35,20 @@ internal sealed class VaultTools(VaultIndex vaultIndex)
     public object FindBrokenLinks()
     {
         return vaultIndex.BrokenLinks.Select(b => new { b.From, b.Target });
+    }
+
+
+    [McpServerTool]
+    [Description("Get full note")]
+    public object GetNote(string term)
+    {
+        return new { };
+    }
+
+    [McpServerTool]
+    [Description("Get all outgoing links and backlinks of a note")]
+    public object GetLinks(string name)
+    {
+        return new { };
     }
 }

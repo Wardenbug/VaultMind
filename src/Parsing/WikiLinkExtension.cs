@@ -2,7 +2,7 @@ using Markdig;
 using Markdig.Parsers.Inlines;
 using Markdig.Renderers;
 
-namespace VaultMind.MCP.Indexing;
+namespace VaultMind.MCP.Parsing;
 
 internal sealed class WikiLinkExtension : IMarkdownExtension
 {

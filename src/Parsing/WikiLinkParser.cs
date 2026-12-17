@@ -1,11 +1,9 @@
-
-
 using Markdig;
 using Markdig.Helpers;
 using Markdig.Parsers;
 using Markdig.Renderers;
 
-namespace VaultMind.MCP.Indexing;
+namespace VaultMind.MCP.Parsing;
 
 internal sealed class WikiLinkParser : InlineParser
 {

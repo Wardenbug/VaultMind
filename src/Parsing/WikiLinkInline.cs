@@ -1,5 +1,7 @@
 using Markdig.Syntax.Inlines;
 
+namespace VaultMind.MCP.Parsing;
+
 internal sealed class WikiLinkInline : LeafInline
 {
     public string? Content { get; set; }
