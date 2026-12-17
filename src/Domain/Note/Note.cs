@@ -4,10 +4,15 @@ namespace VaultMind.MCP.Domain.Note;
 
 public sealed class Note
 {
-    public string Name { get; set; }
-    public string Path { get; set; }
-    public string Content { get; set; }
-    public IReadOnlyDictionary<string, string> FrontMatter { get; set; }
-    public IReadOnlyList<string> Tags { get; set; }
-    public IReadOnlyList<WikiLink> Links { get; set; }
+    public string Name { get; init; }
+    public string Path { get; init; }
+    public string Folder { get; init; }
+    public string Content { get; init; }
+    public string RawContent { get; init; }
+    // public IReadOnlyList<string> Headings { get; init; }
+    public IReadOnlyDictionary<string, string> FrontMatter { get; init; }
+    public IReadOnlyList<string> Tags { get; init; }
+    public IReadOnlyList<string> Aliases { get; init; }
+    public IReadOnlyList<WikiLink> Links { get; init; }
+    public DateTime ModifiedAtUtc { get; init; }
 }
