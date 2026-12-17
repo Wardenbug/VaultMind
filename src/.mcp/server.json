@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Wardenbug/vaultmind",
+  "title": "VaultMind",
+  "description": "MCP server for reading notes from an Obsidian vault.",
+  "version": "0.1.0-beta",
+  "packages": [
+    {
+      "registryType": "nuget",
+      "registryBaseUrl": "https://api.nuget.org/v3/index.json",
+      "identifier": "VaultMind.MCP",
+      "version": "0.1.0-beta",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--vault",
+          "description": "Absolute path to the Obsidian vault",
+          "format": "filepath",
+          "isRequired": true
+        }
+      ]
+    }
+  ]
+}
