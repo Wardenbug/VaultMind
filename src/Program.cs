@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using VaultMind.MCP.Indexing;
+using VaultMind.MCP.Notes;
 using VaultMind.MCP.Tools;
 
 var builder = Host.CreateApplicationBuilder(args);
@@ -9,7 +10,8 @@ var builder = Host.CreateApplicationBuilder(args);
 var vault = builder.Configuration["vault"]
             ?? throw new InvalidOperationException("Missing --vault");
 
-var vaultIndex = new VaultIndex(vault);
+var notes = NoteReader.ReadAll(vault);
+var vaultIndex = new VaultIndex(notes);
 
 builder.Services.AddSingleton<VaultIndex>(vaultIndex);
 

@@ -1,11 +1,10 @@
 using VaultMind.MCP.Domain.Note;
-using VaultMind.MCP.Parsing;
 
 namespace VaultMind.MCP.Indexing;
 
 public sealed class VaultIndex
 {
-    public IList<Note> Notes { get; set; }
+    public IReadOnlyList<Note> Notes { get; }
     public Dictionary<string, Note> ByPath { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, List<Note>> ByName { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, HashSet<string>> Outgoing { get; } = new(StringComparer.OrdinalIgnoreCase);
@@ -14,43 +13,26 @@ public sealed class VaultIndex
 
     static readonly string[] NonNoteExt = [".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf", ".webp"];
 
-    public VaultIndex(string vaultPath)
+    public VaultIndex(IReadOnlyList<Note> notes)
     {
-        Notes = [];
+        Notes = notes;
 
-
-        var files = Directory.EnumerateFiles(vaultPath, "*.md", SearchOption.AllDirectories);
-
-        foreach (var file in files)
+        foreach (var note in notes)
         {
-            var fileContent = File.ReadAllText(file);
-
-            var relPath = Path.GetRelativePath(vaultPath, file).Replace('\\', '/');
-            var modifiedAtUtc = File.GetLastWriteTimeUtc(file);
-
-            var note = NoteParser.Parse(relPath, fileContent, modifiedAtUtc);
-
-            Notes.Add(note);
+            ByPath[note.Path[..^3]] = note;
 
 
-        }
-
-        foreach (var n in Notes)
-        {
-            ByPath[n.Path[..^3]] = n;
-
-
-            if (ByName.TryGetValue(n.Name, out var names))
+            if (ByName.TryGetValue(note.Name, out var names))
             {
-                names.Add(n);
+                names.Add(note);
             }
             else
             {
-                ByName[n.Name] = new([n]);
+                ByName[note.Name] = new([note]);
             }
         }
 
-        foreach (var nt in Notes)
+        foreach (var nt in notes)
             foreach (var link in nt.Links)
             {
                 if (string.IsNullOrEmpty(link.Target)) continue;
