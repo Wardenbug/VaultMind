@@ -10,14 +10,14 @@ internal sealed class NoteTools(VaultIndex vaultIndex)
 {
   [McpServerTool]
   [Description("Get random note from obsidian vault")]
-  public Note GetRandomNote()
+  public NoteResponseDto GetRandomNote()
   {
     var notes = vaultIndex.GetNotes();
 
     var random = new Random();
     var randomIndex = random.Next(notes.Count);
 
-    return notes[randomIndex];
+    return NoteResponseDto.From(notes[randomIndex]);
   }
 
   [McpServerTool]

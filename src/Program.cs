@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 using VaultMind.MCP.Graph;
 using VaultMind.MCP.Indexing;
 using VaultMind.MCP.Notes;
-using VaultMind.MCP.Tools;
+using VaultMind.MCP.Search;
 
 var builder = Host.CreateApplicationBuilder(args);
 
@@ -17,16 +17,15 @@ var linkGraph = new LinkGraph(notes, vaultIndex);
 
 builder.Services.AddSingleton<VaultIndex>(vaultIndex);
 builder.Services.AddSingleton<LinkGraph>(linkGraph);
+builder.Services.AddSingleton<KeywordSearch>();
 
-// Configure all logs to go to stderr (stdout is used for the MCP protocol messages).
 builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
 
-// Add the MCP services: the transport to use (stdio) and the tools to register.
 builder.Services
     .AddMcpServer()
     .WithStdioServerTransport()
-    .WithTools<VaultTools>()
     .WithTools<NoteTools>()
+    .WithTools<SearchTools>()
     .WithTools<GraphTools>();
 
 await builder.Build().RunAsync();

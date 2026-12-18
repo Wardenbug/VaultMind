@@ -16,23 +16,23 @@ internal sealed class LinkGraph
     {
         _index = vaultIndex;
 
-        foreach (var nt in notes)
-            foreach (var link in nt.Links)
+        foreach (var note in notes)
+            foreach (var link in note.Links)
             {
                 if (string.IsNullOrEmpty(link.Target)) continue;
 
                 if (NonNoteExt.Any(e => link.Target.EndsWith(e, StringComparison.OrdinalIgnoreCase))) continue;
 
-                var target = Resolve(link.Target, nt);
+                var target = Resolve(link.Target, note);
 
                 if (target is null)
                 {
-                    BrokenLinks.Add((nt.Path, link.Target));
+                    BrokenLinks.Add((note.Path, link.Target));
                     continue;
                 }
 
-                Add(Outgoing, nt.Path, target.Path);
-                Add(Backlinks, target.Path, nt.Path);
+                Add(Outgoing, note.Path, target.Path);
+                Add(Backlinks, target.Path, note.Path);
             }
     }
 
