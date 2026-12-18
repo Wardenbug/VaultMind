@@ -41,7 +41,8 @@ public sealed class VaultIndex
 
     public List<Note>? FindNotesByName(string name)
     {
-        if(!ByName.TryGetValue(name, out var notes)){
+        if (!ByName.TryGetValue(name, out var notes))
+        {
             return null;
         }
 

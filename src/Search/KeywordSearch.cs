@@ -5,50 +5,50 @@ namespace VaultMind.MCP.Search;
 
 internal sealed class KeywordSearch(VaultIndex vaultIndex)
 {
-  public List<SearchResultDto> Search(string keyword)
-  {
-    var notes = vaultIndex.GetNotes();
-
-    List<SearchResultDto> result = [];
-
-    foreach (var note in notes)
+    public List<SearchResultDto> Search(string keyword)
     {
-      var keywordSpan = keyword.AsSpan();
-      var nameSpan = note.Name.AsSpan();
-      var contentSpan = note.Content.AsSpan();
+        var notes = vaultIndex.GetNotes();
 
-      var nameStart = nameSpan.IndexOf(keywordSpan, StringComparison.OrdinalIgnoreCase);
-      var contentStart = contentSpan.IndexOf(keywordSpan, StringComparison.OrdinalIgnoreCase);
+        List<SearchResultDto> result = [];
 
-      if (nameStart > -1)
-      {
-        int start = Math.Max(0, nameStart - 100);
-        int end = Math.Min(nameSpan.Length, nameStart + 101);
+        foreach (var note in notes)
+        {
+            var keywordSpan = keyword.AsSpan();
+            var nameSpan = note.Name.AsSpan();
+            var contentSpan = note.Content.AsSpan();
 
-        string snippet = nameSpan[start..end].ToString();
+            var nameStart = nameSpan.IndexOf(keywordSpan, StringComparison.OrdinalIgnoreCase);
+            var contentStart = contentSpan.IndexOf(keywordSpan, StringComparison.OrdinalIgnoreCase);
 
-        result.Add(new SearchResultDto(
-              note.Path,
-              "name",
-              snippet
-              ));
-      }
-      else if (contentStart > -1)
-      {
-        int start = Math.Max(0, contentStart - 100);
-        int end = Math.Min(contentSpan.Length, contentStart + 101);
+            if (nameStart > -1)
+            {
+                int start = Math.Max(0, nameStart - 100);
+                int end = Math.Min(nameSpan.Length, nameStart + 101);
 
-        string snippet = contentSpan[start..end].ToString();
+                string snippet = nameSpan[start..end].ToString();
 
-        result.Add(new SearchResultDto(
-              note.Path,
-              "content",
-              snippet
-              ));
-      }
+                result.Add(new SearchResultDto(
+                      note.Path,
+                      "name",
+                      snippet
+                      ));
+            }
+            else if (contentStart > -1)
+            {
+                int start = Math.Max(0, contentStart - 100);
+                int end = Math.Min(contentSpan.Length, contentStart + 101);
 
+                string snippet = contentSpan[start..end].ToString();
+
+                result.Add(new SearchResultDto(
+                      note.Path,
+                      "content",
+                      snippet
+                      ));
+            }
+
+        }
+
+        return result;
     }
-
-    return result;
-  }
 }
