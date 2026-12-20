@@ -1,3 +1,4 @@
+using VaultMind.MCP.Domain.Note;
 using VaultMind.MCP.Indexing;
 
 namespace VaultMind.MCP.Search;
@@ -5,7 +6,7 @@ namespace VaultMind.MCP.Search;
 
 internal sealed class KeywordSearch(VaultIndex vaultIndex)
 {
-    public List<SearchResultDto> Search(string keyword)
+    public List<SearchResultDto> Search(string keyword, int limit)
     {
         var notes = vaultIndex.GetNotes();
 
@@ -26,6 +27,7 @@ internal sealed class KeywordSearch(VaultIndex vaultIndex)
                 int end = Math.Min(nameSpan.Length, nameStart + 101);
 
                 string snippet = nameSpan[start..end].ToString();
+
 
                 result.Add(new SearchResultDto(
                       note.Path,
@@ -49,6 +51,6 @@ internal sealed class KeywordSearch(VaultIndex vaultIndex)
 
         }
 
-        return result;
+        return result.Take(limit).ToList();
     }
 }

@@ -10,7 +10,7 @@ internal sealed class LinkGraph
     public Dictionary<string, HashSet<string>> Backlinks { get; } = new(StringComparer.OrdinalIgnoreCase);
     public List<(string From, string Target)> BrokenLinks { get; } = [];
 
-    static readonly string[] NonNoteExt = [".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf", ".webp"];
+    private static readonly string[] NonNoteExt = [".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf", ".webp"];
 
     public LinkGraph(IReadOnlyList<Note> notes, VaultIndex vaultIndex)
     {
