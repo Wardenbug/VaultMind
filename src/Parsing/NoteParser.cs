@@ -66,7 +66,7 @@ internal static class NoteParser
                     tags = value switch
                     {
                         null => [],
-                        List<object> list => [.. list.Select(x => x?.ToString() ?? "")],
+                        List<object> list => [.. list.Select(x => (x?.ToString() ?? "").TrimStart('#'))],
                         _ => [value.ToString()!]
                     };
                 }
