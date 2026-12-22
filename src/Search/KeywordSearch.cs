@@ -18,9 +18,9 @@ internal sealed class KeywordSearch(VaultIndex vaultIndex)
             var contentSpan = note.Content.AsSpan();
 
             var keywordWithoutHash = keyword.TrimStart('#');
-            
+
             var tags = note.Tags.Where(tag => string
-                    .Equals(tag, keywordWithoutHash, 
+                    .Equals(tag, keywordWithoutHash,
                         StringComparison.OrdinalIgnoreCase));
 
             var nameStart = nameSpan.IndexOf(keywordSpan, StringComparison.OrdinalIgnoreCase);

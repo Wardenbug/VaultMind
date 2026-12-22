@@ -13,14 +13,14 @@ internal sealed class SearchTools(KeywordSearch keywordSearch)
             [Description("Word or phrase to search for, minimum length 2")] string keyword,
             [Description("Maximum number of results, default 10, maximum 100")] int limit = 10)
     {
-        if(limit <= 0)
+        if (limit <= 0)
         {
             throw new McpException($"Limit must be between 1 and 100");
         }
 
         var term = keyword.Trim();
 
-        if(term.Length < 2)
+        if (term.Length < 2)
         {
             throw new McpException($"Keyword should have at least 2 symbols");
         }
