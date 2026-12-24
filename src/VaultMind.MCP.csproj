@@ -33,10 +33,14 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Markdig" Version="1.6.0" />
+        <InternalsVisibleTo Include="VaultMind.MCP.UnitTests" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Markdig" Version="1.8.0" />
         <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
-        <PackageReference Include="ModelContextProtocol" Version="2.1.0" />
-        <PackageReference Include="YamlDotNet" Version="18.1.1" />
+        <PackageReference Include="ModelContextProtocol" Version="2.5.0" />
+        <PackageReference Include="YamlDotNet" Version="18.1.2" />
     </ItemGroup>
 
 </Project>

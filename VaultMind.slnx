@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="src/VaultMind.MCP.csproj" />
+  <Project Path="tests/VaultMind.MCP.UnitTests/VaultMind.MCP.UnitTests.csproj" />
 </Solution>
