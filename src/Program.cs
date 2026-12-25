@@ -14,6 +14,7 @@ var vault = builder.Configuration["vault"]
 var notes = NoteReader.ReadAll(vault);
 var vaultIndex = new VaultIndex(notes);
 var linkGraph = new LinkGraph(notes, vaultIndex);
+var termIndex = new TermIndex(notes);
 
 builder.Services.AddSingleton<VaultIndex>(vaultIndex);
 builder.Services.AddSingleton<LinkGraph>(linkGraph);
